@@ -192,8 +192,8 @@ def convert(md_path, docx_path, body_font='宋体', heading_font='黑体',
         if s.startswith('$$') or s.startswith('\\['):
             delim = '$$' if s.startswith('$$') else '\\['
             end_delim = '$$' if delim == '$$' else '\\]'
-            if delim == '$$' and s.endswith('$$') and len(s) > 4:
-                inner = s[2:-2].strip()
+            if s.endswith(end_delim) and len(s) > len(delim) + len(end_delim):
+                inner = s[len(delim):-len(end_delim)].strip()
             else:
                 buf = [s[len(delim):]]
                 i += 1
